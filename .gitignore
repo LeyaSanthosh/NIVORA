@@ -1,0 +1,45 @@
+# Secrets and local environment configuration
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+.aws/
+credentials
+credentials.*
+instance/
+*.pem
+*.key
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python caches and generated files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Local SQLite databases and journal files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

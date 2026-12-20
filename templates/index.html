@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef6ff">
+  <title>NIVORA - Winter Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-section="dashboard" aria-label="NIVORA dashboard">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NIVORA</span>
+      </a>
+      <nav class="nav-list" aria-label="Primary navigation">
+        <a class="nav-link active" href="#dashboard" data-section="dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#medicines" data-section="medicines"><span>◫</span> Medicines</a>
+        <a class="nav-link" href="#reminders" data-section="reminders"><span>◷</span> Reminders</a>
+        <a class="nav-link" href="#checklist" data-section="checklist"><span>✓</span> Daily checklist</a>
+        <a class="nav-link" href="#tips" data-section="tips"><span>❄</span> Winter tips</a>
+        <a class="nav-link" href="#emergency" data-section="emergency"><span>!</span> Emergency</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="storage-status"><span class="status-dot"></span><span id="modeLabel">Checking storage...</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div>
+          <p class="eyebrow">WINTER WELLNESS</p>
+          <h1 id="pageTitle">Good morning</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="notificationButton" title="Enable browser reminders" aria-label="Enable browser reminders">♢</button>
+          <div class="avatar" aria-label="NIVORA profile">NV</div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page-section active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-kicker">A little care, a healthier winter.</span>
+            <h2>Stay organised.<br><em>Feel your best.</em></h2>
+            <p>Keep your medicines, reminders and everyday winter care in one calm place.</p>
+            <button class="primary-button" data-go="medicines">Manage medicines <span>→</span></button>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="snowflake sf-one">✣</div><div class="snowflake sf-two">✣</div>
+            <div class="medicine-bottle"><div class="bottle-cap"></div><span>NIVORA</span><small>DAILY CARE</small></div>
+            <div class="winter-leaf leaf-one"></div><div class="winter-leaf leaf-two"></div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon lavender">◫</div><div><p>Total medicines</p><strong id="totalMedicines">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon blue">◷</div><div><p>Upcoming reminders</p><strong id="upcomingReminders">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon peach">⚠</div><div><p>Expiry alerts</p><strong id="expiryAlerts">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon mint">✓</div><div><p>Daily progress</p><strong id="dailyProgress">0%</strong></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel medicine-preview">
+            <div class="panel-heading"><div><span class="eyebrow">MEDICINE CABINET</span><h3>Your medicines</h3></div><button class="text-button" data-go="medicines">View all →</button></div>
+            <div id="dashboardMedicines" class="preview-list"></div>
+          </article>
+          <article class="panel reminder-preview">
+            <div class="panel-heading"><div><span class="eyebrow">TODAY</span><h3>Next reminders</h3></div><button class="text-button" data-go="reminders">Manage →</button></div>
+            <div id="dashboardReminders" class="preview-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="medicines" class="page-section">
+        <div class="section-heading"><div><span class="eyebrow">MEDICINE ORGANISER</span><h2>Medicine tracker</h2></div><button class="primary-button" id="addMedicineButton">+ Add medicine</button></div>
+        <div class="notice"><strong>Personal prescription only.</strong> Enter the schedule prescribed to you. NIVORA does not recommend medicines or dosages.</div>
+        <div class="expiry-summary" id="expirySummary"></div>
+        <div class="table-card"><div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Prescribed schedule</th><th>Dates</th><th>Expiry</th><th>Actions</th></tr></thead><tbody id="medicineTable"></tbody></table></div></div>
+      </section>
+
+      <section id="reminders" class="page-section">
+        <div class="section-heading"><div><span class="eyebrow">PERSONAL ALERTS</span><h2>Medicine reminders</h2></div><button class="primary-button" id="addReminderButton">+ Add reminder</button></div>
+        <div class="notice"><strong>Browser reminders are optional.</strong> Notifications only work while this browser is open and permitted. They may not work when the browser or device is closed.</div>
+        <div class="reminder-grid" id="reminderGrid"></div>
+      </section>
+
+      <section id="checklist" class="page-section">
+        <div class="section-heading"><div><span class="eyebrow">DAILY ROUTINE</span><h2>Winter wellness checklist</h2></div><span class="date-pill" id="todayDate"></span></div>
+        <div class="checklist-layout">
+          <article class="checklist-card"><div class="progress-head"><span>Today's progress</span><strong id="checklistPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="checklistProgress"></div></div><div id="checklistItems" class="checklist-items"></div></article>
+          <aside class="care-card"><div class="care-illustration">❄</div><h3>Small habits matter</h3><p>Consistency makes everyday winter care feel easier.</p></aside>
+        </div>
+      </section>
+
+      <section id="tips" class="page-section">
+        <div class="section-heading"><div><span class="eyebrow">WINTER GUIDE</span><h2>Winter wellness tips</h2></div></div>
+        <div class="tip-filters" role="group" aria-label="Filter winter tips">
+          <button class="tip-filter active" data-tip-filter="all">All tips</button>
+          <button class="tip-filter" data-tip-filter="hydration">Hydration</button>
+          <button class="tip-filter" data-tip-filter="protection">Protection</button>
+          <button class="tip-filter" data-tip-filter="daylight">Daylight</button>
+          <button class="tip-filter" data-tip-filter="nutrition">Nutrition</button>
+          <button class="tip-filter" data-tip-filter="hygiene">Hygiene</button>
+          <button class="tip-filter" data-tip-filter="rest">Rest</button>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card" data-category="hydration"><div class="tip-icon">💧</div><span>HYDRATION</span><h3>Keep water within reach</h3><p>Cold weather can make thirst less noticeable. Keep a regular habit of drinking fluids throughout the day.</p></article>
+          <article class="tip-card" data-category="protection"><div class="tip-icon">🧣</div><span>PROTECTION</span><h3>Dress in warm layers</h3><p>Use suitable layers, dry socks and head and hand protection when exposed to cold conditions.</p></article>
+          <article class="tip-card" data-category="daylight"><div class="tip-icon">☀</div><span>DAYLIGHT</span><h3>Make time for daylight</h3><p>Include a little outdoor time in your routine when the weather is suitable and comfortable.</p></article>
+          <article class="tip-card" data-category="nutrition"><div class="tip-icon">🥣</div><span>NUTRITION</span><h3>Choose balanced meals</h3><p>Prioritise warm, varied meals with vegetables, fruits, grains and protein sources appropriate for you.</p></article>
+          <article class="tip-card" data-category="hygiene"><div class="tip-icon">🧼</div><span>HYGIENE</span><h3>Protect everyday health</h3><p>Wash hands regularly, ventilate shared spaces, and clean frequently touched surfaces.</p></article>
+          <article class="tip-card" data-category="rest"><div class="tip-icon">🌙</div><span>REST</span><h3>Keep a steady sleep routine</h3><p>A consistent bedtime and a comfortable, warm sleeping space can support your daily wellbeing.</p></article>
+        </div>
+        <div class="medical-disclaimer"><strong>General information only:</strong> NIVORA does not diagnose conditions or provide medical treatment or prescription advice.</div>
+      </section>
+
+      <section id="emergency" class="page-section">
+        <div class="section-heading"><div><span class="eyebrow">QUICK SUPPORT</span><h2>Emergency support</h2></div></div>
+        <div class="emergency-layout">
+          <article class="emergency-main"><div class="emergency-badge">112</div><div><span>INDIA NATIONAL EMERGENCY NUMBER</span><h3>Call 112 for urgent help</h3><p>Use for immediate police, fire or medical emergencies.</p></div><a class="emergency-call" href="tel:112">Call 112</a></article>
+          <article class="guidance-card"><h3>Basic emergency guidance</h3><ul><li>Move to a safe place if possible.</li><li>Share your location and situation clearly.</li><li>Follow instructions from emergency responders.</li><li>Do not delay help because of uncertainty.</li></ul></article>
+        </div>
+        <div class="section-heading contact-heading"><div><span class="eyebrow">PERSONAL SUPPORT</span><h3>Your emergency contacts</h3></div><button class="secondary-button" id="addContactButton">+ Add contact</button></div>
+        <div class="contact-grid" id="contactGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-heading"><h3 id="modalTitle">Add item</h3><button class="close-button" data-close-modal aria-label="Close">×</button></div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
